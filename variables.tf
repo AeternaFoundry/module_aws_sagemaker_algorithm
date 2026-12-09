@@ -48,6 +48,9 @@ Optional:
         - supported_realtime_inference_instance_types (optional)
         - supported_response_mime_types (optional)
         - supported_transform_instance_types (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
     - training_specification (block):
         - additional_s3_data_source (optional, block):
             - compression_type (optional)
@@ -222,6 +225,10 @@ EOT
       supported_response_mime_types               = optional(list(string))
       supported_transform_instance_types          = optional(list(string))
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+    }))
     training_specification = optional(list(object({
       additional_s3_data_source = optional(list(object({
         compression_type = optional(string)

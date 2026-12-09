@@ -84,6 +84,14 @@ resource "aws_sagemaker_algorithm" "sagemaker_algorithms" {
     }
   }
 
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+    }
+  }
+
   dynamic "training_specification" {
     for_each = each.value.training_specification != null ? each.value.training_specification : []
     content {
